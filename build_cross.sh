@@ -10,7 +10,7 @@ set -e
 
 here=$(cd "$(dirname "$0")" && pwd)
 export MRUBY_CONFIG="$here/misc/build_config_cross.rb"
-export MRUBY_VERSION="${MRUBY_VERSION:-4.0.0}"
+export MRUBY_VERSION="${MRUBY_VERSION:-4.1.1}"
 
 if [ ! -d "$here/mruby/src" ]; then
   git clone https://github.com/mruby/mruby.git "$here/mruby"
