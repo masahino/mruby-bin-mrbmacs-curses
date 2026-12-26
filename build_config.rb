@@ -1,11 +1,3 @@
-class MRuby::Build
-  # mruby 3.3+ splits core objects into libmruby_core.a, but gem binaries
-  # in this project still expect both archives to be linked.
-  def libraries
-    [libmruby_static, libmruby_core_static]
-  end
-end
-
 MRuby::Build.new do |conf|
   if ENV['VisualStudioVersion'] || ENV['VSINSTALLDIR']
     conf.toolchain :visualcpp
@@ -33,9 +25,6 @@ MRuby::Build.new do |conf|
 
   conf.gem github: 'mattn/mruby-iconv' do |g|
     g.linker.libraries.delete 'iconv' if RUBY_PLATFORM.include?('linux')
-    g.skip_test = true
-  end
-  conf.gem github: 'iij/mruby-regexp-pcre' do |g|
     g.skip_test = true
   end
 
