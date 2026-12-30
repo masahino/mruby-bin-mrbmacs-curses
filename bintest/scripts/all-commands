@@ -76,9 +76,6 @@ SKIPPED = %w[
   write_file
 ].freeze
 
-# Commands owned by the optional feature gems, tested in their own repositories.
-EXTENSION = /\A(aichat|dap|lsp_)/
-
 win = @frame.view_win
 win.sci_insert_text(0, "Hello World\nこんにちは 世界\n\tTabbed line\n")
 beginning_of_buffer
@@ -99,8 +96,9 @@ end
 
 # A base command that is in neither list is new and nobody has decided whether
 # it is safe to run here, so surface it instead of silently leaving it untested.
-Mrbmacs::Command.instance_methods.map(&:to_s).sort.each do |name|
-  next if RUN.include?(name) || SKIPPED.include?(name) || name =~ EXTENSION
+# Commands of the other gems linked in are tested in their own repositories.
+Mrbmacs::BASE_COMMANDS.map(&:to_s).sort.each do |name|
+  next if RUN.include?(name) || SKIPPED.include?(name)
 
   out.puts "UNLISTED #{name}"
 end
