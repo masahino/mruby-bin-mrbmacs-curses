@@ -3,6 +3,10 @@ module Scintilla
     def sci_search_in_target(length, text)
       -1
     end
+
+    def sci_get_readonly
+      false
+    end
   end
 end
 
